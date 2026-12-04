@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 45 33% 97%;
+    --foreground: 160 21% 12%;
+    --muted-foreground: 154 11% 38%;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: 155 14% 11%;
+      --foreground: 48 25% 94%;
+      --muted-foreground: 148 9% 69%;
+    }
+  }
+}
