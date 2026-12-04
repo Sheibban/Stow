@@ -4,16 +4,25 @@
 
 @layer base {
   :root {
-    --background: 45 33% 97%;
-    --foreground: 160 21% 12%;
-    --muted-foreground: 154 11% 38%;
+    --background: 42 32% 96%;
+    --foreground: 160 22% 14%;
+    --muted-foreground: 155 10% 38%;
+    --panel: 43 45% 99%;
+    --line: 144 13% 82%;
+    --accent: 157 44% 25%;
+    --accent-ink: 46 41% 96%;
+    --danger: 8 63% 37%;
   }
-
   @media (prefers-color-scheme: dark) {
     :root {
       --background: 155 14% 11%;
       --foreground: 48 25% 94%;
       --muted-foreground: 148 9% 69%;
+      --panel: 156 11% 15%;
+      --line: 151 11% 31%;
+      --accent: 150 39% 67%;
+      --accent-ink: 155 35% 13%;
+      --danger: 8 67% 72%;
     }
   }
 }

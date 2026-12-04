@@ -32,3 +32,9 @@ npx --yes @expo/agent-cli@latest run:android
 For an EAS development APK through the CLI, run `npx --yes eas-cli@latest build --platform android --profile development`, and install the APK on the device. Then use `npm run android` to start Metro for the installed client.
 
 See the [design spec](docs/superpowers/specs/stow-v1-design.md) for the v1 scope.
+
+## Web MVP
+
+The owner activates once at `/?activate=1` with the administrator-provisioned setup code and chooses a password. The Supabase database accepts only the configured owner and consumes the code on signup. Confirm the address by email, then sign in from the main page.
+
+The manual **Publish Stow Web** Expo workflow exports and deploys the Web app and `/api/mcp` to Expo Hosting. Claude connects to `/api/mcp` with the owner’s bearer token. Store the setup code and token privately. Database migrations and the rollback-only release test are under `supabase/`.

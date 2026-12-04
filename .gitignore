@@ -12,3 +12,4 @@ google-services.json
 *.tsbuildinfo
 npm-debug.*
 .DS_Store
+supabase/.temp/

@@ -4,11 +4,10 @@ module.exports = {
   presets: [require('nativewind/preset')],
   theme: {
     extend: {
-      colors: {
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
-        'muted-foreground': 'hsl(var(--muted-foreground))',
-      },
+      colors: Object.fromEntries(
+        ['background', 'foreground', 'muted-foreground', 'panel', 'line', 'accent', 'accent-ink', 'danger']
+          .map((color) => [color, 'hsl(var(--' + color + '))'])
+      ),
     },
   },
 };
