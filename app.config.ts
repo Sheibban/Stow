@@ -4,6 +4,7 @@ const config: ExpoConfig = {
   name: 'Stow',
   slug: 'stow',
   owner: 'sheibban',
+  extra: { eas: { projectId: '874dffef-1e87-4c17-9143-a96355eca265' } },
   version: '1.0.0',
   scheme: 'stow',
   platforms: ['android', 'web'],
