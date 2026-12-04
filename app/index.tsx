@@ -3,7 +3,7 @@ import type { Session } from '@supabase/supabase-js';
 import { useLocalSearchParams } from 'expo-router';
 import * as DocumentPicker from 'expo-document-picker';
 import { useEffect, useState } from 'react';
-import { Linking, Platform, Pressable, ScrollView, View } from 'react-native';
+import { Image, Linking, Platform, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text } from '../components/ui/text';
 import { connection } from '../src/client';
@@ -43,7 +43,7 @@ function Gate() {
   return <SafeAreaView className="flex-1 bg-background"><ScrollView keyboardShouldPersistTaps="handled"
     contentContainerClassName="mx-auto w-full max-w-6xl gap-6 px-5 py-7 md:px-10 md:py-10">
     <View className="flex-row items-center gap-3">
-      <View className="h-8 w-8 items-center justify-center rounded-lg bg-accent"><Text className="font-bold text-accent-ink">S</Text></View>
+      <Image accessible={false} source={require('../assets/stow/favicon.png')} style={{width:32,height:32,borderRadius:8}}/>
       <Text className="text-xl font-bold tracking-tight">Stow</Text>
     </View>
     {!connection ? <Feedback error="The Supabase connection is missing."/> :
@@ -133,8 +133,8 @@ function Dashboard({client,household,search,setSearch,openInventory,show,add}:{c
     <Panel><Text className="text-xl font-bold">Expiring & due soon</Text>
       {due.isSuccess && due.data.length===0 && <Text className="text-muted-foreground">Nothing is due in the next 30 days.</Text>}
       {due.data?.map(row=><Pressable key={row.asset_id+row.kind+row.due} accessibilityRole="button" onPress={()=>show(row.asset_id)}
-        className="gap-1 border-t border-line pt-3"><Text className="font-semibold">{row.name} · {row.title}</Text>
-        <Text className={row.due<ownerDate()?'text-sm text-danger':'text-sm text-muted-foreground'}>{row.due<ownerDate()?'Overdue · ':''}{row.due}</Text></Pressable>)}
+        className="gap-1 border-t border-border pt-3"><Text className="font-semibold">{row.name} · {row.title}</Text>
+        <Text className={row.due<ownerDate()?'text-sm text-destructive':'text-sm text-muted-foreground'}>{row.due<ownerDate()?'Overdue · ':''}{row.due}</Text></Pressable>)}
     </Panel>
   </>;
 }
@@ -159,7 +159,7 @@ function Inventory({client,household,locations,search,setSearch,show,add}:{clien
       <View className="hidden flex-row gap-4 md:flex"><Text className="flex-[2] font-semibold">Asset</Text><Text className="flex-1 font-semibold">Location</Text><Text className="flex-1 font-semibold">Cost</Text><Text className="flex-1 font-semibold">Warranty</Text></View>
       {results.data.length===0 && <Text className="text-muted-foreground">No assets match your filters.</Text>}
       {results.data.slice(0,25).map(row=><Pressable key={row.id} accessibilityRole="button" onPress={()=>show(row.id)}
-        className="gap-1 border-t border-line py-3 md:flex-row md:gap-4">
+        className="gap-1 border-t border-border py-3 md:flex-row md:gap-4">
         <View className="flex-[2]"><Text className="font-semibold">{row.name}</Text><Text className="text-sm text-muted-foreground">{labelText(row.category)} · {labelText(row.status)}</Text></View>
         <Text className="flex-1 text-sm">{locations.find(item=>item.id===row.location_id)?.name??'—'}</Text>
         <Text className="flex-1 text-sm">{moneyText(row.purchase_price)}</Text><Text className="flex-1 text-sm">{row.warranty_expiry??'—'}</Text>
@@ -264,7 +264,7 @@ function AssetDetail({client,household,id,locations,edit,back}:{client:Client;ho
     <Panel><Text className="font-semibold">{labelText(data.row.category)} · {labelText(data.row.status)}</Text>
       <Text>{[data.row.brand,data.row.model,data.row.serial_number].filter(Boolean).join(' · ')||'No brand, model or serial recorded'}</Text>
       <Text>{locations.find(item=>item.id===data.row.location_id)?.name??'Unassigned location'} · {moneyText(data.row.purchase_price)}</Text>
-      <Text className={data.row.warranty_expiry&&data.row.warranty_expiry<ownerDate()?'text-danger':'text-muted-foreground'}>{data.row.warranty_expiry?`${data.row.warranty_expiry<ownerDate()?'Warranty expired':'Warranty expires'} · ${data.row.warranty_expiry}`:'No warranty date recorded'}</Text>
+      <Text className={data.row.warranty_expiry&&data.row.warranty_expiry<ownerDate()?'text-destructive':'text-muted-foreground'}>{data.row.warranty_expiry?`${data.row.warranty_expiry<ownerDate()?'Warranty expired':'Warranty expires'} · ${data.row.warranty_expiry}`:'No warranty date recorded'}</Text>
       {!!data.row.notes && <Text>{data.row.notes}</Text>}
       {data.row.specs && typeof data.row.specs==='object' && Object.entries(data.row.specs).map(([name,value])=><Text key={name}><Text className="font-semibold">{name}</Text> · {String(value??'')}</Text>)}
     </Panel>
@@ -282,7 +282,7 @@ function AssetDetail({client,household,id,locations,edit,back}:{client:Client;ho
         <Button title="Save entry" primary disabled={busy} onPress={()=>action(logEntry)}/>
       </>}
       {!data.logs.length && <Text className="text-muted-foreground">No maintenance logged yet.</Text>}
-      {data.logs.map(log=><View key={log.id} className="gap-1 border-t border-line pt-3"><Text className="font-semibold">{log.title} · {labelText(log.type)}</Text>
+      {data.logs.map(log=><View key={log.id} className="gap-1 border-t border-border pt-3"><Text className="font-semibold">{log.title} · {labelText(log.type)}</Text>
         <Text className="text-sm text-muted-foreground">{log.date}{log.next_due_date?' · next due '+log.next_due_date:''}{log.cost!==null?' · '+moneyText(log.cost):''}</Text>
         {log.odometer_km!==null&&<Text>{log.odometer_km.toLocaleString('en-IN')} km</Text>}{!!log.notes&&<Text>{log.notes}</Text>}</View>)}
     </Panel></>}

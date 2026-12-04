@@ -1,5 +1,7 @@
 import type { ExpoConfig } from 'expo/config';
 
+const brandBackground = '#392D68';
+
 const config: ExpoConfig = {
   name: 'Stow',
   slug: 'stow',
@@ -9,9 +11,26 @@ const config: ExpoConfig = {
   scheme: 'stow',
   platforms: ['android', 'web'],
   userInterfaceStyle: 'automatic',
-  android: { package: 'com.sheibban.stow' },
-  web: { bundler: 'metro', output: 'server' },
-  plugins: ['expo-router', 'expo-dev-client'],
+  icon: './assets/stow/icon.png',
+  android: {
+    package: 'com.sheibban.stow',
+    adaptiveIcon: {
+      foregroundImage: './assets/stow/adaptive-icon.png',
+      monochromeImage: './assets/stow/monochrome-icon.png',
+      backgroundColor: brandBackground,
+    },
+  },
+  web: { bundler: 'metro', output: 'server', favicon: './assets/stow/favicon.png' },
+  plugins: [
+    'expo-router',
+    'expo-dev-client',
+    ['expo-splash-screen', {
+      image: './assets/stow/splash-mark.png',
+      resizeMode: 'contain',
+      imageWidth: 180,
+      backgroundColor: brandBackground,
+    }],
+  ],
 };
 
 export default config;

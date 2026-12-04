@@ -7,20 +7,20 @@ export function Title({children}:{children:ReactNode}) {
   return <Text accessibilityRole="header" className="mb-3 text-3xl font-bold tracking-tight">{children}</Text>;
 }
 export function Panel({children}:{children:ReactNode}) {
-  return <View className="gap-4 rounded-2xl border border-line bg-panel p-5 md:p-6">{children}</View>;
+  return <View className="gap-4 rounded-xl border border-border bg-card shadow-sm p-5 md:p-6">{children}</View>;
 }
 export function Button({title,onPress,disabled=false,primary=false}:{title:string;onPress:()=>void;disabled?:boolean;primary?:boolean}) {
   return <Pressable accessibilityRole="button" disabled={disabled} onPress={onPress}
-    className={`self-start rounded-lg border px-4 py-2.5 ${primary?'border-accent bg-accent':'border-line bg-panel'} ${disabled?'opacity-50':''}`}>
-    <Text className={primary?'font-semibold text-accent-ink':'font-semibold'}>{title}</Text>
+    className={`self-start min-h-10 justify-center rounded-md border px-4 py-2.5 web:focus-visible:outline-none web:focus-visible:ring-2 web:focus-visible:ring-ring ${primary?'border-primary bg-primary':'border-input bg-card active:bg-muted web:hover:bg-muted'} ${disabled?'opacity-50':''}`}>
+    <Text className={primary?'font-semibold text-primary-foreground':'font-semibold'}>{title}</Text>
   </Pressable>;
 }
 export function Field({label,value,onChange,placeholder,secure=false,multiline=false}:{label:string;value:string;onChange:(value:string)=>void;placeholder?:string;secure?:boolean;multiline?:boolean}) {
   return <View className="gap-1.5">
     <Text className="text-sm font-semibold">{label}</Text>
     <TextInput accessibilityLabel={label} value={value} onChangeText={onChange} placeholder={placeholder}
-      placeholderTextColor="#65766e" secureTextEntry={secure} autoCapitalize="none" multiline={multiline}
-      className="min-h-11 rounded-lg border border-line bg-background px-3 py-2.5 text-base text-foreground" />
+      secureTextEntry={secure} autoCapitalize="none" multiline={multiline}
+      className="min-h-11 rounded-md border border-input bg-card px-3 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:border-ring web:focus-visible:outline-none web:focus-visible:ring-2 web:focus-visible:ring-ring" />
   </View>;
 }
 export function Choices({label,options,value,onChange}:{label:string;options:readonly (string|{id:string;name:string})[];value:string;onChange:(s:string)=>void}) {
@@ -30,14 +30,14 @@ export function Choices({label,options,value,onChange}:{label:string;options:rea
       const id=typeof option==='string'?option:option.id;
       const name=typeof option==='string'?labelText(option):option.name;
       return <Pressable key={id} accessibilityRole="button" accessibilityState={{selected:id===value}} onPress={()=>onChange(id)}
-        className={`rounded-full border px-3 py-2 ${id===value?'border-accent bg-accent':'border-line bg-panel'}`}>
-        <Text className={id===value?'text-sm font-semibold text-accent-ink':'text-sm text-muted-foreground'}>{name}</Text>
+        className={`rounded-md border px-3 py-2 web:focus-visible:outline-none web:focus-visible:ring-2 web:focus-visible:ring-ring ${id===value?'border-primary bg-primary':'border-input bg-card active:bg-muted web:hover:bg-muted'}`}>
+        <Text className={id===value?'text-sm font-semibold text-primary-foreground':'text-sm text-muted-foreground'}>{name}</Text>
       </Pressable>;
     })}</View>
   </View>;
 }
 export function Feedback({error,busy=false}:{error?:unknown;busy?:boolean}) {
   const message = error && typeof error==='object' && 'message' in error ? String(error.message) : error ? String(error) : '';
-  return <>{busy && <ActivityIndicator accessibilityLabel="Loading" color="#43866a"/>}
-    {!!message && <Text accessibilityRole="alert" className="text-sm text-danger">{message}</Text>}</>;
+  return <>{busy && <ActivityIndicator accessibilityLabel="Loading" className="text-primary"/>}
+    {!!message && <Text accessibilityRole="alert" className="text-sm text-destructive">{message}</Text>}</>;
 }

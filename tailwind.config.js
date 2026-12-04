@@ -5,7 +5,7 @@ module.exports = {
   theme: {
     extend: {
       colors: Object.fromEntries(
-        ['background', 'foreground', 'muted-foreground', 'panel', 'line', 'accent', 'accent-ink', 'danger']
+        ['background', 'foreground', 'card', 'border', 'input', 'muted', 'muted-foreground', 'primary', 'primary-foreground', 'ring', 'destructive']
           .map((color) => [color, 'hsl(var(--' + color + '))'])
       ),
     },
