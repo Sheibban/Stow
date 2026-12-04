@@ -1,0 +1,12 @@
+name: Publish Stow Web
+on:
+  workflow_dispatch: {}
+jobs:
+  web:
+    type: deploy
+    environment: production
+    env:
+      EXPO_PUBLIC_SUPABASE_URL: https://zknupsrybtuyqjedftjl.supabase.co
+      EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_pbaQ49UR41iURo1tcSdkCw_d-QzR06X
+    params:
+      prod: true
